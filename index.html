@@ -2001,7 +2001,7 @@ function gameOver(){
   $("overBagheri").textContent=collapse._bagheri||bagheriVerdict(score);
   $("overProf").textContent=collapse._prof||bakhshiVerdict(score);
   $("copyNote").textContent="رکوردت داره خودکار توی بات ثبت می‌شه… 🏆";
-  try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.sendData){setTimeout(function(){tg.sendData("score_"+score+"_"+floors);},1500);}}catch(e){}
+  try{var tg=window.Telegram&&window.Telegram.WebApp;fetch("https://hasanabad-scores.x-oirrzsuixvmntmidwtfps9yg.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg?tg.initData:"",score:score,floors:floors})}).then(function(r){return r.json()}).then(function(b){renderLiveBoard(b)}).catch(function(){});}catch(e){}
   $("copyScoreBtn").disabled=false;
   $("copyScoreBtn").textContent="کپی متن امتیاز برای اشتراک 📋";
   $("overPanel").hidden=false;
@@ -2707,5 +2707,8 @@ renderBoard();hud();
 say("bagheri","سلام مهندس! برج رو بساز، من حواسم هست 👀","speak",4200);
 requestAnimationFrame(loop);
 </script>
-</body>
+<script>
+function renderLiveBoard(b){try{if(!Array.isArray(b)||!b.length)return;var medals=["🥇","🥈","🥉"];var html=b.slice(0,10).map(function(r,i){return "<div>"+(medals[i]||(i+1)+".")+" "+r.name+" — "+Number(r.score).toLocaleString("fa-IR")+" امتیاز ("+Number(r.floors).toLocaleString("fa-IR")+" طبقه)</div>"}).join("");document.querySelectorAll("[data-leaderboard]").forEach(function(el){el.innerHTML=html});}catch(e){}}
+fetch("https://hasanabad-scores.x-oirrzsuixvmntmidwtfps9yg.workers.dev").then(function(r){return r.json()}).then(renderLiveBoard).catch(function(){});
+</script></body>
 </html>
