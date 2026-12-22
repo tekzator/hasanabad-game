@@ -2650,7 +2650,7 @@ function tgCall(wa,name,minVersion){
 function tgApplyInsets(wa){
   try{
     const c=wa.contentSafeAreaInset||{},sf=wa.safeAreaInset||{};
-    const top=Math.max(c.top||0,wa.isFullscreen?(sf.top||0):0);
+    const top=Math.max(c.top||0,wa.isFullscreen?Math.max(sf.top||0,96):0);
     document.documentElement.style.setProperty("--tg-top",top+"px");
     document.documentElement.style.setProperty("--tg-bottom",Math.max(c.bottom||0,sf.bottom||0)+"px");
   }catch(e){}
