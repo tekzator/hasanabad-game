@@ -197,7 +197,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>فایل‌های جزیره <span class="isle">حسن‌آباد مستوفی</span> 🏝️</h1>
+    <h1>فایل‌های جزیره <span class="isle">حسن‌آباد مستوفی</span> 🏗️</h1>
     <p class="sub">بازی برج‌سازی بچه‌های عمران شریف — باقری ناظر کارگاهه و اشتباه کنی می‌افته دنبالت؛ پروفسور بخشی، استاد دینامیک، نکته‌های زلزله رو می‌گه و ازت سؤال می‌پرسه!</p>
     <div class="cast">
       <figure><span class="figwrap"><span data-fig="bagheri" data-headless="1"></span><canvas class="headCanvas" data-head="bagheri" width="160" height="160" role="img" aria-label="صورت سه‌بعدی باقری"></canvas></span><figcaption>باقری</figcaption></figure>
@@ -315,7 +315,7 @@
       <li>کج بذاری یا بندازی زمین، <b>باقری می‌افته دنبالت</b> و داد می‌زنه: «جیکت در نیاد!» 😤</li>
       <li>هر ۵ طبقه زلزله میاد؛ <b>برج کج یا زیگزاگی توی زلزله حتماً می‌ریزه</b> — کجی طبقه‌ها روی هم جمع می‌شه و چپ‌وراست چیدن همدیگه رو خنثی نمی‌کنه. نوار پایداری قرمز شد یعنی خطر! باقری قبل زلزله خبرت می‌کنه؛ سریع <b>مهاربند</b> بزن (روی کج‌ترین طبقه بسته می‌شه) یا طبقه‌های بعدی رو دقیق وسط بچین. مرکزی که از لبهٔ طبقهٔ زیرین بیرون بیفته همون لحظه می‌افته.</li>
       <li>هر ۴ طبقه پروفسور بخشی سؤال دینامیک و مقاومت مصالح می‌پرسه؛ جواب درست ۵۰ امتیاز داره.</li>
-      <li>آجر، سیمان، تیرآهن، میلگرد، هندوانهٔ یلدا و دیوان حافظ رو روی هم بچین و بلندترین برج جزیره رو بساز!</li>
+      <li>پالت آجر، کیسه سیمان، بلوک بتنی، تیرآهن، میلگرد و بقیهٔ مصالح ساختمانی رو روی هم بچین و بلندترین برج کارگاه رو بساز!</li>
     </ul>
     <div class="tg">
       <a href="https://t.me/HasanAbadMostofiBot" target="_blank" rel="noopener">✈️ بازی توی بات تلگرام</a>
@@ -323,7 +323,7 @@
     </div>
   </section>
 
-  <footer>فایل‌های جزیره حسن‌آباد مستوفی 🏝️ — عمران شریف، شب یلدا 🍉<br>سازنده: <b>Tekzator</b></footer>
+  <footer>فایل‌های جزیره حسن‌آباد مستوفی 🏗️ — کارگاه عمران شریف<br>سازنده: <b>Tekzator</b></footer>
    </div>
   </div>
 </div>
@@ -1326,11 +1326,11 @@ const OBJECTS=[
  {kind:"block", label:"بلوک بتنی", w:122,h:38},
  {kind:"ipe",   label:"تیرآهن IPE",w:132,h:34},
  {kind:"rebar", label:"بسته میلگرد",w:126,h:32},
- {kind:"book",  label:"کتاب مقاومت مصالح",w:108,h:36},
- {kind:"notes", label:"جزوه دینامیک",w:100,h:34},
- {kind:"melon", label:"هندوانه یلدا",w:92,h:44,round:true},
- {kind:"hafez", label:"دیوان حافظ",w:96,h:34},
- {kind:"nuts",  label:"سینی آجیل",w:120,h:30},
+ {kind:"sand",  label:"کیسه ماسه",w:108,h:38},
+ {kind:"gravel",label:"کیسه شن",w:104,h:38},
+ {kind:"formwork",label:"قالب فلزی بتن",w:116,h:36},
+ {kind:"tile",  label:"بسته کاشی",w:104,h:34},
+ {kind:"scaffold",label:"لوله داربست",w:128,h:30},
  {kind:"helmet",label:"کلاه ایمنی",w:88,h:36},
  {kind:"bridge",label:"ماکت پل",w:134,h:40},
  {kind:"sofali",label:"آجر سفال",w:112,h:38}
@@ -1338,14 +1338,14 @@ const OBJECTS=[
 const TIP_BOOK=[
  ["block","بلوک بتنی","مقاومت فشاری بتن با نمونهٔ استوانه‌ای در سن ۲۸ روز سنجیده می‌شود و عمل‌آوری (کیورینگ) مرطوب، مقاومت نهایی را بالا می‌برد."],
  ["ipe","تیرآهن IPE","در خمش، بال‌های تیرآهن بیشتر لنگر را می‌گیرند و جان، برش را؛ برای همین مقطع I با مصالح کم، ممان اینرسی بزرگی دارد."],
- ["book","کتاب مقاومت مصالح","تنش یعنی نیرو تقسیم بر سطح مقطع (σ = P/A)؛ هرچه سطح بزرگ‌تر، تنش کمتر."],
- ["notes","جزوه دینامیک","دورهٔ تناوب طبیعی سازه T = 2π√(m/k) است؛ جرم بیشتر یا سختی کمتر یعنی دورهٔ تناوب طولانی‌تر."],
+ ["sand","کیسه ماسه","ماسه سنگدانهٔ ریز بتن است؛ دانه‌بندی خوب و تمیزی ماسه (بدون خاک و مواد آلی) مقاومت و دوام بتن را بالا می‌برد."],
+ ["gravel","کیسه شن","شن سنگدانهٔ درشت بتن است؛ بزرگ‌ترین اندازهٔ شن باید از فاصلهٔ میلگردها و ضخامت مقطع کوچک‌تر باشد تا بتن خوب متراکم شود."],
  ["helmet","کلاه ایمنی","کلاه ایمنی ضربه را روی سطح بزرگ‌تری پخش می‌کند تا تنش وارد بر سر کم شود؛ در کارگاه همیشه سرت باشد!"],
  ["brick","پالت آجر","دیوار آجری در فشار قوی ولی در کشش ضعیف است؛ بندهای ملات را یکی‌درمیان می‌چینند تا ترک مستقیم بالا نرود."],
  ["bridge","ماکت پل","در خرپای پل، اعضای قطری عمدتاً نیروی محوری (کشش یا فشار) می‌گیرند و بار را به تکیه‌گاه‌ها می‌رسانند."],
- ["melon","هندوانه یلدا","جسم گرد روی سطح صاف ناپایدار است؛ اگر خط اثر وزن از محدودهٔ تکیه‌گاه بیرون بیفتد، جسم واژگون می‌شود."],
- ["hafez","دیوان حافظ","مرکز جرم پایین‌تر یعنی پایداری بیشتر؛ برای همین کتاب سنگین را تهِ برج بگذار، نه نوکش!"],
- ["nuts","سینی آجیل","بار گسترده روی سینی یکنواخت پخش می‌شود؛ در تیر هم بار گسترده لنگر را نرم‌تر از بار متمرکز بالا می‌برد."],
+ ["formwork","قالب فلزی بتن","قالب باید فشار بتن تازه را تحمل کند و آن‌قدر صلب باشد که ابعاد عضو بتنی دقیق دربیاید؛ روغن قالب جدا شدن آن را آسان می‌کند."],
+ ["tile","بسته کاشی","کاشی روی بستر ملات یا چسب کاشی می‌نشیند؛ بندکشی درست، آب را از پشت کاشی دور نگه می‌دارد و از لق شدن آن جلوگیری می‌کند."],
+ ["scaffold","لوله داربست","داربست باید مهاربندی قطری و اتصال محکم به سازه داشته باشد؛ داربست بدون مهار، زیر بار جانبی مثل مکانیزم تا می‌شود."],
  ["cement","کیسه سیمان","سیمان پرتلند با آب واکنش هیدراتاسیون می‌دهد و خمیر سیمان می‌سازد؛ کیسهٔ استاندارد سیمان در ایران ۵۰ کیلوگرمی است."],
  ["rebar","بسته میلگرد","میلگرد آجدار (A3) مقاومت تسلیم حدود ۴۰۰ مگاپاسکال دارد و آج‌هایش چسبندگی با بتن را زیاد می‌کند؛ بتن کشش را به میلگرد می‌سپارد."],
  ["sofali","آجر سفال","آجر سفال سبک و عایق حرارتی است ولی باربر نیست؛ برای دیوار جداکننده خوب است، نه دیوار حمال."],
@@ -1358,14 +1358,14 @@ const TIP_BOOK=[
 const LANDING_TIPS={
  block:["بتن در فشار قوی و در کشش ضعیف است؛ برای کشش، میلگرد می‌گذارند.","عمل‌آوری مرطوب بتن، مقاومت ۲۸ روزه‌اش را کامل می‌کند.","نسبت آب به سیمان کمتر یعنی بتن قوی‌تر (ولی کارایی کمتر)."],
  ipe:["بال‌های تیرآهن لنگر خمشی و جان آن نیروی برشی را می‌گیرد.","ممان اینرسی بیشتر یعنی خیز (تغییرشکل) کمتر زیر بار.","مدول الاستیسیتهٔ فولاد حدود ۲۰۰ گیگاپاسکال است."],
- book:["σ = P/A؛ تنش با سطح مقطع نسبت عکس دارد.","در تیر مستطیلی، تنش برشی در تار خنثی بیشینه است.","کرنش یعنی تغییر طول تقسیم بر طول اولیه."],
- notes:["T = 2π√(m/k)؛ سختی بیشتر، دورهٔ تناوب کمتر.","میرایی، دامنهٔ ارتعاش را به‌تدریج کم می‌کند.","شتاب، مشتق سرعت و سرعت، مشتق مکان است."],
+ sand:["ماسهٔ تمیز و خوب دانه‌بندی‌شده یعنی بتن مقاوم‌تر.","خاک و مواد آلی در ماسه، گیرش سیمان را خراب می‌کند."],
+ gravel:["شن درشت‌تر از فاصلهٔ میلگردها، بتن را کرمو می‌کند.","سنگدانه‌ها حدود سه‌چهارم حجم بتن را می‌سازند."],
  helmet:["پخش بار روی سطح بزرگ‌تر، تنش را کم می‌کند؛ اصل کار کلاه ایمنی همین است.","در کارگاه، اول ایمنی بعد ساخت‌وساز!"],
  brick:["آجرچینی یکی‌درمیان ترک قائم مستقیم را قطع می‌کند.","دیوار بنایی در فشار خوب، در کشش و برش ضعیف است."],
  bridge:["اعضای خرپا عمدتاً نیروی محوری می‌گیرند، نه خمش.","مثلث، پایدارترین شکل در سازه است؛ برای همین خرپا مثلثی است."],
- melon:["جسم گرد تعادل ناپایدار دارد؛ مرکز جرمش با کوچک‌ترین جابه‌جایی از تکیه‌گاه رد می‌شود.","پایداری یعنی خط اثر وزن داخل محدودهٔ تکیه‌گاه بماند."],
- hafez:["مرکز جرم پایین‌تر = برج پایدارتر.","هرچه برج بلندتر، اثر کجیِ طبقه‌های پایین بزرگ‌تر می‌شود."],
- nuts:["بار گسترده، لنگر را تدریجی بالا می‌برد؛ بار متمرکز، ناگهانی.","توزیع یکنواخت بار، تنش‌های موضعی را کم می‌کند."],
+ formwork:["قالب صلب یعنی ابعاد دقیق عضو بتنی.","فشار بتن تازه به قالب با ارتفاع بتن‌ریزی زیاد می‌شود."],
+ tile:["بندکشی درست، آب را از پشت کاشی دور نگه می‌دارد.","مرکز جرم پایین‌تر = برج پایدارتر؛ مصالح سنگین را ته برج بگذار."],
+ scaffold:["داربست بدون مهاربندی قطری، زیر بار جانبی تا می‌شود.","اتصال داربست به سازه، پایداری‌اش را تضمین می‌کند."],
  cement:["هیدراتاسیون سیمان گرمازاست؛ در بتن‌ریزی حجیم باید مراقب ترک حرارتی بود.","سیمان تیپ ۲ برای محیط‌های با سولفات متوسط و تیپ ۵ برای سولفات شدید است."],
  rebar:["میلگرد A3 آجدار، مقاومت تسلیم حدود ۴۰۰ مگاپاسکال دارد.","پوشش بتن روی میلگرد (کاور) آن را از خوردگی و آتش محافظت می‌کند."],
  sofali:["آجر سفال سبک و عایق است، ولی برای دیوار باربر مناسب نیست.","وزن کمتر دیوار یعنی نیروی زلزلهٔ کمتر؛ F = m × a!"]
@@ -1437,19 +1437,19 @@ const canvas=$("game");
 let ctx=canvas.getContext("2d",{alpha:false});
 /* ============ performance: quality tiers, sprite memos ============ */
 const QUALITY=[
-  {name:"high",  dprCap:1.5, maxBacking:760, snow:34, headFps:30, detail:1},
-  {name:"medium",dprCap:1.25,maxBacking:600, snow:24, headFps:24, detail:.7},
-  {name:"low",   dprCap:1,   maxBacking:460, snow:14, headFps:18, detail:.45}
+  {name:"high",  dprCap:1.5, maxBacking:760, dust:26, headFps:30, detail:1},
+  {name:"medium",dprCap:1.25,maxBacking:600, dust:18, headFps:24, detail:.7},
+  {name:"low",   dprCap:1,   maxBacking:460, dust:10, headFps:18, detail:.45}
 ];
 let qualityTier=(function(){
   const weak=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.connection&&navigator.connection.saveData);
   if(weak)return 2;
   return (window.matchMedia&&matchMedia("(pointer:coarse)").matches)?1:0;
 })();
-let renderScale=1,spriteScale=1,snowCount=QUALITY[qualityTier].snow;
+let renderScale=1,spriteScale=1,dustCount=QUALITY[qualityTier].dust;
 let bgSprite=null,craneSprite=null,foundationSprite=null;
 const objectSprites=new Map();
-window.__hasanPerf={tier:QUALITY[qualityTier].name,renderScale:1,snow:snowCount,frameMs:16.7,workMs:0};
+window.__hasanPerf={tier:QUALITY[qualityTier].name,renderScale:1,dust:dustCount,frameMs:16.7,workMs:0};
 function makeSprite(logicalW,logicalH,draw){
   const S=spriteScale,c=document.createElement("canvas");
   c.width=Math.max(2,Math.ceil(logicalW*S));c.height=Math.max(2,Math.ceil(logicalH*S));
@@ -1474,7 +1474,7 @@ function applyQuality(){
     H=newH;GROUND=H-68;
     PIVOT.y=clamp(Math.round(H*.19),84,112);
     bgSprite=null;craneSprite=null;
-    try{SNOW.forEach((sn,i)=>{sn.y=speckle(i*19)*H;});}catch(e){}
+    try{DUST.forEach((sn,i)=>{sn.y=speckle(i*19)*H;});}catch(e){}
     if(blocks.length)camTarget=Math.max(0,towerTopH()-(GROUND-(PIVOT.y+CABLE+62)));
   }
   const dpr=Math.min(window.devicePixelRatio||1,tier.dprCap);
@@ -1484,7 +1484,7 @@ function applyQuality(){
   const bh=Math.round(H*renderScale);
   if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;}
   spriteScale=clamp(renderScale,1,tier.dprCap);
-  snowCount=tier.snow;
+  dustCount=tier.dust;
   const headPx=Math.round(80*Math.min(window.devicePixelRatio||1,tier.dprCap));
   document.querySelectorAll("canvas.headCanvas").forEach(cv=>{
     if(cv.width!==headPx){cv.width=headPx;cv.height=headPx;}
@@ -1494,7 +1494,7 @@ function applyQuality(){
   if(typeof sceneHeadSprites!=="undefined")for(const k in sceneHeadSprites)sceneHeadSprites[k].last=0;
   window.__hasanPerf.tier=tier.name;
   window.__hasanPerf.renderScale=Math.round(renderScale*100)/100;
-  window.__hasanPerf.snow=snowCount;
+  window.__hasanPerf.dust=dustCount;
 }
 let resizeTimer=null;
 function scheduleStageResize(){clearTimeout(resizeTimer);resizeTimer=setTimeout(applyQuality,90);}
@@ -2079,42 +2079,46 @@ function drawObjectRaw(type,cx,cy,angle){
       ctx.shadowBlur=0;ctx.strokeStyle="#c9a227";ctx.lineWidth=3;
       [x+16,x+w-16].forEach(tx=>{ctx.beginPath();ctx.moveTo(tx,y+1);ctx.lineTo(tx,y+h-1);ctx.stroke();});
       break;}
-    case "book": case "hafez":{
-      const cover=type.kind==="book"?"#274b8f":"#7a1f2e",cover2=type.kind==="book"?"#16294f":"#4c1220";
-      ctx.fillStyle=grad(cover,cover2);rr(x,y,w,h,4);ctx.fill();ctx.shadowBlur=0;
-      ctx.fillStyle="#f3ead2";ctx.fillRect(x+7,y+4,w-13,h-8);
-      ctx.fillStyle=cover;ctx.fillRect(x,y,10,h);
-      ctx.strokeStyle="#c9a227";ctx.lineWidth=1.8;rr(x+15,y+6,w-23,h-12,3);ctx.stroke();
-      label(type.kind==="book"?"مقاومت مصالح":"دیوان حافظ",cx+4,cy-3,14.5,cover2,900);
-      label(type.kind==="book"?"σ = P/A":"شب یلدا 🍉",cx+4,cy+12,10.5,"#8a6d1f",700);
+    case "tile":{
+      ctx.fillStyle=grad("#dfe9f2","#b9c9d9");rr(x,y,w,h,4);ctx.fill();ctx.shadowBlur=0;
+      ctx.strokeStyle="rgba(70,100,135,.65)";ctx.lineWidth=2;
+      for(let vx=x+w/4;vx<x+w-2;vx+=w/4){ctx.beginPath();ctx.moveTo(vx,y+3);ctx.lineTo(vx,y+h-3);ctx.stroke();}
+      ctx.beginPath();ctx.moveTo(x+3,cy);ctx.lineTo(x+w-3,cy);ctx.stroke();
+      ctx.fillStyle="rgba(39,75,143,.16)";ctx.fillRect(x+3,y+3,w/4-4,h/2-4);ctx.fillRect(x+w/2+2,cy+2,w/4-4,h/2-5);
+      ctx.strokeStyle="#8a6a45";ctx.lineWidth=3;rr(x+1.5,y+1.5,w-3,h-3,4);ctx.stroke();
+      label("کاشی",cx,cy,13,"#274b8f",900);
       break;}
-    case "notes":{
-      ctx.fillStyle=grad("#fdfdf8","#dcd8c8");rr(x,y,w,h,3);ctx.fill();ctx.shadowBlur=0;
-      ctx.strokeStyle="rgba(90,130,200,.5)";ctx.lineWidth=1.2;
-      for(let ly=y+10;ly<y+h-4;ly+=8){ctx.beginPath();ctx.moveTo(x+12,ly);ctx.lineTo(x+w-8,ly);ctx.stroke();}
-      ctx.fillStyle="#c0392b";ctx.fillRect(x+w-11,y,2,h);
-      ctx.strokeStyle="#274b8f";ctx.lineWidth=2;ctx.beginPath();
-      for(let px=0;px<=44;px+=4){const py=cy+7-Math.sin(px/44*Math.PI*2)*8;px?ctx.lineTo(cx-22+px,py):ctx.moveTo(cx-22+px,py);}
-      ctx.stroke();
-      label("دینامیک",cx,cy-10,13,"#274b8f",900);
+    case "sand": case "gravel":{
+      const sand=type.kind==="sand";
+      ctx.fillStyle=grad(sand?"#e6cf9e":"#b8b4ac",sand?"#c2a468":"#8d887e");rr(x,y+3,w,h-6,10);ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle=sand?"#b5523c":"#4d5a70";ctx.fillRect(x,y+3,w,9);ctx.fillRect(x,y+h-12,w,9);
+      ctx.strokeStyle="rgba(90,80,60,.5)";ctx.lineWidth=1.6;rr(x+5,y+7,w-10,h-14,8);ctx.stroke();
+      label(sand?"ماسه":"شن",cx,cy-2,17,sand?"#5c4020":"#2c3542",900);
+      label(sand?"سنگدانه ریز":"سنگدانه درشت",cx,cy+13,10.5,"#5c6658",700);
+      grain(x,y,w,h,44,17,sand?"rgba(140,105,55,.5)":"rgba(70,70,70,.55)");
       break;}
-    case "melon":{
-      const g=ctx.createRadialGradient(cx-14,cy-14,6,cx,cy,w/2);
-      g.addColorStop(0,"#3f9e4d");g.addColorStop(1,"#1c5c2a");
-      ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,w/2,h/2,0,0,7);ctx.fill();ctx.shadowBlur=0;
-      ctx.strokeStyle="rgba(16,70,28,.75)";ctx.lineWidth=5;
-      [-.62,-.3,0,.3,.62].forEach(p=>{ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(p)*w/2+4,h/2-2,0,-1.2,1.2);ctx.stroke();ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(p)*w/2+4,h/2-2,0,Math.PI-1.2,Math.PI+1.2);ctx.stroke();});
-      ctx.strokeStyle="#5a7a2e";ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(cx,cy-h/2);ctx.quadraticCurveTo(cx+8,cy-h/2-9,cx+15,cy-h/2-6);ctx.stroke();
-      ctx.fillStyle="rgba(255,255,255,.3)";ctx.beginPath();ctx.ellipse(cx-17,cy-13,13,6,-.6,0,7);ctx.fill();
+    case "formwork":{
+      ctx.fillStyle=grad("#c8a06a","#9c743f");rr(x,y,w,h,3);ctx.fill();ctx.shadowBlur=0;
+      ctx.strokeStyle="rgba(90,60,25,.55)";ctx.lineWidth=1.6;
+      for(let ly=y+9;ly<y+h-3;ly+=9){ctx.beginPath();ctx.moveTo(x+3,ly);ctx.lineTo(x+w-3,ly);ctx.stroke();}
+      ctx.strokeStyle="#5d6675";ctx.lineWidth=5;rr(x+2.5,y+2.5,w-5,h-5,3);ctx.stroke();
+      ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(cx,y+3);ctx.lineTo(cx,y+h-3);ctx.stroke();
+      ctx.fillStyle="#39465c";
+      [x+10,cx,x+w-10].forEach(px=>{[y+8,y+h-8].forEach(py=>{ctx.beginPath();ctx.arc(px,py,2.6,0,7);ctx.fill();});});
+      label("قالب بتن",cx,cy,12,"#fff4e0",900);
       break;}
-    case "nuts":{
-      ctx.fillStyle=grad("#c9a227","#8a6d1f");ctx.beginPath();ctx.ellipse(cx,y+h-7,w/2,9,0,0,7);ctx.fill();ctx.shadowBlur=0;
-      const cols=["#e8c39e","#b5651d","#7a4a21","#d94f30","#f2d492","#9c6644"];
-      for(let i=0;i<34;i++){
-        const px=x+10+speckle(i*3+2)*(w-20),py=y+7+speckle(i*5+1)*15;
-        ctx.fillStyle=cols[i%cols.length];ctx.beginPath();ctx.ellipse(px,py,5.4,3.8,speckle(i)*3,0,7);ctx.fill();
+    case "scaffold":{
+      for(let r=0;r<3;r++){
+        const ry=y+6+r*9;
+        ctx.strokeStyle=r%2?"#7e8aa0":"#9aa5b5";ctx.lineWidth=6.4;ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(x+4,ry);ctx.lineTo(x+w-4,ry);ctx.stroke();
+        ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=1.8;
+        ctx.beginPath();ctx.moveTo(x+6,ry-1.8);ctx.lineTo(x+w-6,ry-1.8);ctx.stroke();
+        ctx.fillStyle="#4d5a70";ctx.beginPath();ctx.ellipse(x+5,ry,2.6,3.2,0,0,7);ctx.fill();
+        ctx.beginPath();ctx.ellipse(x+w-5,ry,2.6,3.2,0,0,7);ctx.fill();
       }
-      ctx.fillStyle="#e63950";[cx-26,cx+4,cx+30].forEach(px=>{ctx.beginPath();ctx.arc(px,y+11,5,0,7);ctx.fill();});
+      ctx.shadowBlur=0;ctx.strokeStyle="#e8a10c";ctx.lineWidth=3.4;
+      [x+18,x+w-18].forEach(tx=>{ctx.beginPath();ctx.moveTo(tx,y+1);ctx.lineTo(tx,y+h-1);ctx.stroke();});
       break;}
     case "helmet":{
       const g=ctx.createRadialGradient(cx-12,y+6,6,cx,cy,w/2);
@@ -2220,7 +2224,7 @@ function drawPerson(x,groundY,s,who,pose,t){
 }
 
 /* ============ drawing: Sharif School of Civil Engineering backdrop ============ */
-const SNOW=Array.from({length:34},(_,i)=>({x:speckle(i*17)*W,y:speckle(i*19)*H,r:speckle(i*23)*2.2+1,s:14+speckle(i*29)*26,d:speckle(i*31)*6,a:.35+.45*speckle(i*37)}));
+const DUST=Array.from({length:34},(_,i)=>({x:speckle(i*17)*W,y:speckle(i*19)*H,r:speckle(i*23)*2.2+1,s:14+speckle(i*29)*26,d:speckle(i*31)*6,a:.35+.45*speckle(i*37)}));
 /* the faculty photo Amin sent, optimized for phones (640px, ~65KB) */
 const facultyImg=new Image();
 facultyImg.onload=()=>{bgSprite=null;};
@@ -2240,79 +2244,64 @@ function drawBackground(now){
     sky.addColorStop(0,"#0a1430");sky.addColorStop(.55,"#16264e");sky.addColorStop(1,"#59304a");
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   }
-  /* dusk overlay: keeps the building recognizable while the crane, tower,
+  /* site overlay: keeps the building recognizable while the crane, tower,
      characters and labels stay readable over the bright photo */
   const ov=ctx.createLinearGradient(0,0,0,H);
-  ov.addColorStop(0,"rgba(7,13,30,.44)");
-  ov.addColorStop(.35,"rgba(7,13,30,.30)");
-  ov.addColorStop(.72,"rgba(7,13,30,.46)");
-  ov.addColorStop(1,"rgba(5,9,22,.74)");
+  ov.addColorStop(0,"rgba(20,32,52,.30)");
+  ov.addColorStop(.35,"rgba(20,32,52,.16)");
+  ov.addColorStop(.72,"rgba(60,48,30,.28)");
+  ov.addColorStop(1,"rgba(40,32,20,.55)");
   ctx.fillStyle=ov;ctx.fillRect(0,0,W,H);
-  /* Yalda string lights */
-  [PIVOT.y-46,PIVOT.y-20].forEach((yy,row)=>{
-    ctx.strokeStyle="rgba(10,14,26,.8)";ctx.lineWidth=1.6;ctx.beginPath();
-    for(let x=0;x<=W;x+=8){const y=yy+Math.sin(x/W*Math.PI*(row?2.4:2))*(row?13:17);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-    ctx.stroke();
-    const cols=["#ffb703","#e63950","#2dd4bf","#ff8fab","#a3e635"];
-    for(let i=0;i<13;i++){
-      const x=14+i*31,y=yy+Math.sin(x/W*Math.PI*(row?2.4:2))*(row?13:17)+5;
-      ctx.fillStyle=cols[(i+row*2)%cols.length];
-      ctx.globalAlpha=.72+.28*Math.sin(t*2.6+i*1.7);
-      ctx.beginPath();ctx.arc(x,y,3.6,0,7);ctx.fill();
-      ctx.globalAlpha=.2;ctx.beginPath();ctx.arc(x,y,8.4,0,7);ctx.fill();ctx.globalAlpha=1;
+  /* construction site: scaffold frames at the edges */
+  [14,386].forEach(sx=>{
+    ctx.strokeStyle="rgba(125,140,160,.75)";ctx.lineWidth=3.4;ctx.lineCap="round";
+    for(let lvl=0;lvl<4;lvl++){
+      const y0=GROUND-40-lvl*86;
+      ctx.beginPath();ctx.moveTo(sx-11,y0);ctx.lineTo(sx-11,y0-86);ctx.moveTo(sx+11,y0);ctx.lineTo(sx+11,y0-86);
+      ctx.moveTo(sx-11,y0-43);ctx.lineTo(sx+11,y0-43);ctx.moveTo(sx-11,y0);ctx.lineTo(sx+11,y0-86);ctx.stroke();
     }
+    ctx.fillStyle="rgba(200,160,106,.8)";ctx.fillRect(sx-14,GROUND-126,28,5);ctx.fillRect(sx-14,GROUND-298,28,5);
   });
-  /* pomegranate branches */
-  [[6,PIVOT.y+22,1],[394,PIVOT.y+32,-1]].forEach(B=>{
-    ctx.strokeStyle="#3a2418";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(B[0],B[1]-34);ctx.quadraticCurveTo(B[0]+B[2]*22,B[1]-8,B[0]+B[2]*14,B[1]+22);ctx.stroke();
-    [[16,0],[26,20],[8,30]].forEach((o,i)=>{
-      const px=B[0]+B[2]*o[0],py=B[1]+o[1];
-      const pg=ctx.createRadialGradient(px-4,py-5,2,px,py,13);
-      pg.addColorStop(0,"#ff7a8a");pg.addColorStop(1,"#a4132c");
-      ctx.fillStyle=pg;ctx.beginPath();ctx.arc(px,py,11.5,0,7);ctx.fill();
-      ctx.fillStyle="#7a4a21";ctx.beginPath();ctx.moveTo(px-4,py-11);ctx.lineTo(px-1.4,py-16);ctx.lineTo(px+1.6,py-12);ctx.lineTo(px+4.4,py-16);ctx.lineTo(px+5,py-10);ctx.closePath();ctx.fill();
-      ctx.fillStyle="rgba(255,255,255,.45)";ctx.beginPath();ctx.arc(px-4,py-4,3,0,7);ctx.fill();
-    });
-    ctx.fillStyle="#2e7d46";
-    [[24,-16],[34,6],[18,42]].forEach(o=>{ctx.beginPath();ctx.ellipse(B[0]+B[2]*o[0],B[1]+o[1],9,4,B[2]*.7,0,7);ctx.fill();});
+  /* site ground: compacted dirt and gravel */
+  const gg=ctx.createLinearGradient(0,GROUND,0,H);
+  gg.addColorStop(0,"#8a7350");gg.addColorStop(.35,"#6e5a3e");gg.addColorStop(1,"#463824");
+  ctx.fillStyle=gg;ctx.fillRect(0,GROUND,W,H-GROUND);
+  grain(0,GROUND,W,H-GROUND,120,53,"rgba(40,30,18,.45)");
+  grain(0,GROUND,W,H-GROUND,70,59,"rgba(230,215,180,.35)");
+  ctx.fillStyle="rgba(60,48,32,.55)";ctx.beginPath();ctx.ellipse(200,GROUND+4,196,17,0,0,7);ctx.fill();
+  /* striped site barriers */
+  [[8,86],[306,86]].forEach(B=>{
+    ctx.save();ctx.beginPath();ctx.rect(B[0],GROUND-26,B[1],17);ctx.clip();
+    for(let bx=B[0]-17;bx<B[0]+B[1]+17;bx+=17){
+      ctx.fillStyle=((bx/17)|0)%2?"#f4f6f8":"#e8641c";
+      ctx.beginPath();ctx.moveTo(bx,GROUND-9);ctx.lineTo(bx+10,GROUND-26);ctx.lineTo(bx+20,GROUND-26);ctx.lineTo(bx+10,GROUND-9);ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
+    ctx.strokeStyle="rgba(30,30,36,.8)";ctx.lineWidth=2;ctx.strokeRect(B[0],GROUND-26,B[1],17);
+    ctx.fillStyle="#3c3c46";ctx.fillRect(B[0]+5,GROUND-9,5,9);ctx.fillRect(B[0]+B[1]-10,GROUND-9,5,9);
   });
-  /* island ground + water */
-  const wg=ctx.createLinearGradient(0,GROUND,0,H);
-  wg.addColorStop(0,"#173a5e");wg.addColorStop(1,"#0a1e38");
-  ctx.fillStyle=wg;ctx.fillRect(0,GROUND,W,H-GROUND);
-  ctx.strokeStyle="rgba(160,215,255,.4)";ctx.lineWidth=1.8;
-  for(let i=0;i<7;i++){
-    ctx.beginPath();
-    for(let x=0;x<=W;x+=10){const y=GROUND+12+i*8+Math.sin(x/26+t*2+i)*2.2;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-    ctx.stroke();
-  }
-  ctx.fillStyle="rgba(255,220,150,.35)";
-  for(let i=0;i<12;i++)ctx.fillRect(318+speckle(i*7)*44,GROUND+8+i*5,10+speckle(i)*16,2);
-  const ig=ctx.createLinearGradient(0,GROUND-16,0,GROUND+16);
-  ig.addColorStop(0,"#4a7a4f");ig.addColorStop(.4,"#33573a");ig.addColorStop(1,"#4c3a26");
-  ctx.fillStyle=ig;ctx.beginPath();ctx.ellipse(200,GROUND+4,196,21,0,0,7);ctx.fill();
-  ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.ellipse(200,GROUND-8,178,10,0,Math.PI,0);ctx.fill();
+  /* traffic cones */
+  [104,296].forEach(cx0=>{
+    ctx.fillStyle="#e8641c";ctx.beginPath();ctx.moveTo(cx0,GROUND-30);ctx.lineTo(cx0-11,GROUND);ctx.lineTo(cx0+11,GROUND);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#f4f6f8";ctx.beginPath();ctx.moveTo(cx0-6.4,GROUND-13);ctx.lineTo(cx0+6.4,GROUND-13);ctx.lineTo(cx0+4.2,GROUND-20);ctx.lineTo(cx0-4.2,GROUND-20);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#c24e12";ctx.fillRect(cx0-13,GROUND-3,26,4);
+  });
+  /* warning sign */
+  ctx.fillStyle="#f7b500";ctx.beginPath();ctx.moveTo(200,GROUND-52);ctx.lineTo(182,GROUND-22);ctx.lineTo(218,GROUND-22);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="#2c2c34";ctx.lineWidth=2.6;ctx.stroke();
+  label("!",200,GROUND-33,17,"#2c2c34",900);
 }
 function drawBackgroundMemo(now){
   if(!bgSprite)bgSprite=makeFullSprite(()=>drawBackground(1200));
   ctx.drawImage(bgSprite,0,0,W,H);
-  /* dynamic overlay only: string-light glow, water shimmer */
+  /* dynamic overlay only: drifting site dust */
   const t=now/1000;
-  const cols=["#ffb703","#e63950","#2dd4bf","#ff8fab","#a3e635"];
-  for(let row=0;row<2;row++){
-    const yy=row?PIVOT.y-20:PIVOT.y-46;
-    for(let i=0;i<13;i++){
-      const x=14+i*31,y=yy+Math.sin(x/W*Math.PI*(row?2.4:2))*(row?13:17)+5;
-      ctx.fillStyle=cols[(i+row*2)%cols.length];
-      ctx.globalAlpha=.16+.14*Math.sin(t*2.6+i*1.7);
-      ctx.beginPath();ctx.arc(x,y,8.4,0,7);ctx.fill();
-    }
-  }
-  ctx.strokeStyle="rgba(160,215,255,.35)";ctx.lineWidth=1.8;ctx.globalAlpha=.5;
-  for(let i=0;i<3;i++){
-    ctx.beginPath();
-    for(let x=0;x<=W;x+=16){const y=GROUND+12+i*16+Math.sin(x/26+t*2+i)*2.2;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-    ctx.stroke();
+  ctx.fillStyle="rgba(232,214,178,.5)";
+  for(let i=0;i<16;i++){
+    const x=(speckle(i*13)*W+t*(6+speckle(i*7)*9))%(W+20)-10;
+    const y=GROUND-30-speckle(i*11)*220+Math.sin(t*1.3+i)*7;
+    ctx.globalAlpha=.10+.12*speckle(i*17);
+    ctx.beginPath();ctx.arc(x,y,1.4+speckle(i*19)*2.4,0,7);ctx.fill();
   }
   ctx.globalAlpha=1;
 }
@@ -2364,7 +2353,7 @@ function drawScene(now){
       ctx.fillStyle="#6e7684";rr(4,4,FOUND_W,FOUND_H,4);ctx.fill();
       ctx.fillStyle="#8b93a2";ctx.fillRect(4,4,FOUND_W,6);
       grain(4,4,FOUND_W,FOUND_H,36,41,"rgba(40,46,58,.4)");
-      label("جزیره حسن‌آباد مستوفی 🏝️",FOUND_W/2+4,19,12.5,"#eef2fb",900);
+      label("جزیره حسن‌آباد مستوفی 🏗️",FOUND_W/2+4,19,12.5,"#eef2fb",900);
     });
     ctx.drawImage(foundationSprite.canvas,200-FOUND_W/2-4+leanOffsetAt(FOUND_H/2),fy-4,foundationSprite.w,foundationSprite.h);
   }
@@ -2453,11 +2442,11 @@ function drawScene(now){
     drawPerson(348,groundScreen,.98,"bagheri",pose,t);
     label("باقری",348,groundScreen+13,11.5,"#ffd166",900);
   }
-  /* snow */
-  ctx.fillStyle="rgba(255,255,255,.85)";
-  for(let i=0;i<snowCount;i++){
-    const s=SNOW[i];
-    const y=((s.y+t*s.s)%H),x=s.x+Math.sin(t*1.2+s.d)*9;
+  /* drifting construction dust */
+  ctx.fillStyle="rgba(232,214,178,.8)";
+  for(let i=0;i<dustCount;i++){
+    const s=DUST[i];
+    const y=((s.y+t*s.s*.35)%H),x=(s.x+t*9+Math.sin(t*1.2+s.d)*9)%W;
     ctx.globalAlpha=s.a;
     ctx.beginPath();ctx.arc(x,y,s.r,0,7);ctx.fill();
   }
@@ -2593,7 +2582,7 @@ $("tipsClose").onclick=()=>{$("tipsPanel").hidden=true;};
 $("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")startGame();});
 $("copyScoreBtn").onclick=async()=>{
   const btn=$("copyScoreBtn");
-  const text="🏝️ فایل‌های جزیره حسن‌آباد مستوفی\n"+playerName+" برج "+fa(floors)+" طبقه ساخت و "+fa(score)+" امتیاز گرفت! 🏗️\nبازی توی بات تلگرام: https://t.me/HasanAbadMostofiBot\nسازنده: Tekzator";
+  const text="🏗️ فایل‌های جزیره حسن‌آباد مستوفی\n"+playerName+" برج "+fa(floors)+" طبقه ساخت و "+fa(score)+" امتیاز گرفت! 🏗️\nبازی توی بات تلگرام: https://t.me/HasanAbadMostofiBot\nسازنده: Tekzator";
   let copied=false;
   try{
     await navigator.clipboard.writeText(text);
