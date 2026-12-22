@@ -193,7 +193,7 @@
     .fig,.fig .eyes,.fig .bodyG,.fig .armR,.fig .armL,#braceBtn.urgent,.bubble.pop{animation:none!important}
   }
 </style>
-</head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script></head>
 <body>
 <div class="wrap">
   <header>
@@ -2001,7 +2001,7 @@ function gameOver(){
   $("overBagheri").textContent=collapse._bagheri||bagheriVerdict(score);
   $("overProf").textContent=collapse._prof||bakhshiVerdict(score);
   $("copyNote").textContent="رکوردت داره خودکار توی بات ثبت می‌شه… 🏆";
-  try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.sendData){setTimeout(function(){tg.sendData(JSON.stringify({score:score,floors:floors}));},3000);}}catch(e){}
+  try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.sendData){setTimeout(function(){tg.sendData("score_"+score+"_"+floors);},1500);}}catch(e){}
   $("copyScoreBtn").disabled=false;
   $("copyScoreBtn").textContent="کپی متن امتیاز برای اشتراک 📋";
   $("overPanel").hidden=false;
