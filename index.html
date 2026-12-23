@@ -227,14 +227,10 @@
     <div class="panel" id="menuPanel">
       <div class="card">
         <h2>حسن‌آباد مستوفی 👋</h2>
-        <p class="version">نسخهٔ بازی: 2026.12.23-1</p>
+        <p class="version">نسخهٔ بازی: 2026.12.23-2</p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
-          <div data-leaderboard><table><tbody>
-            <tr><td class="rank">🥇</td><td><b>۷٬۹۰۰ امتیاز</b> — ۷۰ طبقه</td></tr>
-            <tr><td class="rank">🥈</td><td><b>۳٬۵۷۰ امتیاز</b> — ۳۰ طبقه</td></tr>
-            <tr><td class="rank">🥉</td><td><b>۶۰۰ امتیاز</b> — ۶ طبقه</td></tr>
-          </tbody></table></div>
+          <div data-leaderboard><p class="live-note">در حال بارگذاری جدول زندهٔ رکوردها…</p></div>
           <p class="live-note"><a href="https://t.me/HasanAbadMostofiBot" target="_blank" rel="noopener">جدول کامل با اسم بچه‌ها توی بات تلگرام ✈️</a></p>
         </div>
         <label class="name" for="playerName">اسم نمایشی‌ت برای جدول امتیاز (اختیاری)</label>
@@ -265,13 +261,11 @@
         <p id="overMeta"></p>
         <p class="score-status" id="scoreStatus" role="status" aria-live="polite">وضعیت ثبت رکورد اینجا نشان داده می‌شود.</p>
         <button class="btn ghost" id="retryScoreBtn" hidden>تلاش دوباره برای ثبت رکورد 🔁</button>
+        <a class="btn tg-record" id="botRecordBtn" href="https://t.me/HasanAbadMostofiBot" target="_blank" rel="noopener" hidden>ثبت رکورد در بات 🏆</a>
+        <p class="record-note" id="botRecordNote" hidden>با یک ضربه روی دکمهٔ بالا، بات باز می‌شود و همین رکوردت آنجا ثبت می‌شود؛ لازم نیست دوباره بازی کنی.</p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
-          <div data-leaderboard><table><tbody>
-            <tr><td class="rank">🥇</td><td><b>۷٬۹۰۰ امتیاز</b> — ۷۰ طبقه</td></tr>
-            <tr><td class="rank">🥈</td><td><b>۳٬۵۷۰ امتیاز</b> — ۳۰ طبقه</td></tr>
-            <tr><td class="rank">🥉</td><td><b>۶۰۰ امتیاز</b> — ۶ طبقه</td></tr>
-          </tbody></table></div>
+          <div data-leaderboard><p class="live-note">در حال بارگذاری جدول زندهٔ رکوردها…</p></div>
           <p class="live-note"><a href="https://t.me/HasanAbadMostofiBot" target="_blank" rel="noopener">جدول کامل با اسم بچه‌ها توی بات تلگرام ✈️</a></p>
         </div>
         <button class="btn" id="againBtn">یه دست دیگه 🏗️</button>
@@ -308,11 +302,7 @@
     <div class="sheetHead"><h2>🏆 رکوردها و راهنما</h2><button class="iconBtn" id="sheetClose" aria-label="بستن">✕</button></div>
   <section class="box" aria-label="جدول رکوردها">
     <h2>🏆 جدول رکوردها</h2>
-    <div id="board" data-leaderboard><table><tbody>
-      <tr><td class="rank">🥇</td><td><b>۷٬۹۰۰ امتیاز</b> — ۷۰ طبقه</td></tr>
-      <tr><td class="rank">🥈</td><td><b>۳٬۵۷۰ امتیاز</b> — ۳۰ طبقه</td></tr>
-      <tr><td class="rank">🥉</td><td><b>۶۰۰ امتیاز</b> — ۶ طبقه</td></tr>
-    </tbody></table></div>
+    <div id="board" data-leaderboard><p class="live-note">در حال بارگذاری جدول زندهٔ رکوردها…</p></div>
     <p style="font-size:13px;margin:8px 0 0">از داخل بات بازی کن تا رکوردت آخر بازی خودکار ثبت شود؛ فقط بهترین رکورد هر بازیکن می‌ماند. <a href="https://t.me/HasanAbadMostofiBot" target="_blank" rel="noopener" style="color:var(--teal);font-weight:900;text-decoration:none">ورود به بات تلگرام ✈️</a></p>
   </section>
 
@@ -1632,23 +1622,43 @@ function renderTips(){
     return '<div class="tipitem'+(open?"":" locked")+'"><b>'+(open?t[1]:"🔒 ؟؟؟")+'</b><span>'+(open?t[2]:"این نکته هنوز باز نشده؛ بازی کن تا پیداش کنی!")+'</span></div>';
   }).join("");
 }
-/* Top records so far, shown inside the game on the start screen, the
-   game-over screen and below the stage. Runs finished in this session
-   are merged in (highlighted) for as long as the page stays open. */
-/* Anonymous in-game: ranks, scores and floors only. The live table
-   with player names lives in the Telegram bot (linked above). */
-const BOT_RECORDS=[
-  {score:7900,floors:70},
-  {score:3570,floors:30},
-  {score:600,floors:6}
-];
+/* Live leaderboard: the named board comes from the score server
+   (GET on load / POST at game over) and is cached here. renderBoard
+   must never overwrite it with a stale hardcoded table; session runs
+   are shown only, clearly labelled, while the live board is missing. */
+const SCORE_API="https://hasanabad-scores.x-oirrzsuixvmntmidwtfps9yg.workers.dev";
+let liveBoard=null,liveBoardFailed=false;
+function escHtmlMain(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderLiveBoard(b){
+  if(!Array.isArray(b)||!b.length)return false;
+  liveBoard=b;liveBoardFailed=false;renderBoard();return true;
+}
+window.renderLiveBoard=renderLiveBoard;
+async function refreshLiveBoard(){
+  try{
+    const r=await fetch(SCORE_API);
+    if(!r.ok)throw new Error("http "+r.status);
+    if(!renderLiveBoard(await r.json()))throw new Error("empty board");
+  }catch(e){liveBoardFailed=true;renderBoard();}
+}
 function renderBoard(){
-  const sorted=BOT_RECORDS.concat(board.filter(r=>r.score>0))
-    .sort((a,b)=>b.score-a.score).slice(0,10);
   const medals=["🥇","🥈","🥉"];
-  const html="<table><tbody>"
-    +sorted.map((r,i)=>'<tr'+(r===lastRun?' class="me"':'')+'><td class="rank">'+(medals[i]||fa(i+1))+'</td><td><b>'+fa(r.score)+' امتیاز</b> — '+fa(r.floors)+' طبقه</td></tr>').join("")
-    +"</tbody></table>";
+  let html;
+  if(liveBoard&&liveBoard.length){
+    html="<table><tbody>"+liveBoard.slice(0,10).map((r,i)=>
+      '<tr><td class="rank">'+(medals[i]||fa(i+1))+'</td><td><b>'+escHtmlMain(r.name)+'</b> — '+fa(r.score)+' امتیاز — '+fa(r.floors)+' طبقه</td></tr>'
+    ).join("")+"</tbody></table>";
+  }else{
+    const session=board.filter(r=>r.score>0).slice().sort((a,b)=>b.score-a.score).slice(0,10);
+    html='<p class="live-note">'+(liveBoardFailed
+      ?"⚠️ جدول زنده لود نشد؛ اینترنت را چک کن و بازی را دوباره باز کن."
+      :"در حال بارگذاری جدول زندهٔ رکوردها…")+"</p>";
+    if(session.length){
+      html+='<p class="live-note">امتیازهای همین دست تو (هنوز در جدول زنده نیست):</p><table><tbody>'
+        +session.map((r,i)=>'<tr'+(r===lastRun?' class="me"':'')+'><td class="rank">'+(medals[i]||fa(i+1))+'</td><td><b>'+fa(r.score)+' امتیاز</b> — '+fa(r.floors)+' طبقه</td></tr>').join("")
+        +"</tbody></table>";
+    }
+  }
   document.querySelectorAll("[data-leaderboard]").forEach(el=>{el.innerHTML=html;});
 }
 
@@ -1998,45 +2008,79 @@ function bakhshiVerdict(s){
   if(s>=250)return"نمره‌ت ۱۲؛ برجت زود وارد تشدید شد. جزوهٔ دینامیک رو مرور کن 🧮";
   return"نمره‌ت زیر ۱۰ شد! بیا دفترم، از ارتعاش آزاد شروع می‌کنیم 😄";
 }
-/* Automatic score registration with a visible result. Every outcome is
-   shown on the game-over card: sending, saved (with rank), previous best
-   kept, opened outside Telegram (no initData), or network/server error
-   with a retry button. Nothing fails silently. */
+/* Automatic score registration with a visible result. initData is
+   read robustly at submit time: from the Telegram WebApp object, or
+   parsed manually from tgWebAppData in the URL hash/search when the
+   script object is empty (some entry routes launch that way). When
+   there is still no identity, a one-tap bot deep link registers the
+   same score in the bot instead of dropping it. */
 let pendingScore=null,scoreSubmitting=false;
-function setScoreStatus(kind,text,canRetry){
+function getInitData(){
+  try{
+    const tg=(window.Telegram&&window.Telegram.WebApp)||null;
+    if(tg&&tg.initData)return tg.initData;
+  }catch(e){}
+  try{
+    for(const part of [location.hash.replace(/^#/,""),location.search.replace(/^\?/,"")]){
+      if(!part)continue;
+      const v=new URLSearchParams(part).get("tgWebAppData");
+      if(v)return v;
+    }
+  }catch(e){}
+  return "";
+}
+function getInitUserId(initData){
+  try{
+    const tg=(window.Telegram&&window.Telegram.WebApp)||null;
+    if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)return tg.initDataUnsafe.user.id;
+  }catch(e){}
+  try{
+    const u=JSON.parse(new URLSearchParams(initData).get("user")||"null");
+    return u?u.id:null;
+  }catch(e){return null;}
+}
+function setScoreStatus(kind,text,canRetry,showBotFallback){
   const el=$("scoreStatus");if(!el)return;
   el.className="score-status"+(kind?" "+kind:"");
   el.textContent=text;
   const btn=$("retryScoreBtn");if(btn)btn.hidden=!canRetry;
+  const botBtn=$("botRecordBtn"),botNote=$("botRecordNote");
+  if(botBtn){
+    if(showBotFallback&&pendingScore){
+      botBtn.href="https://t.me/HasanAbadMostofiBot?start=score_"+pendingScore.score+"_"+pendingScore.floors;
+      botBtn.hidden=false;
+    }else botBtn.hidden=true;
+  }
+  if(botNote)botNote.hidden=!(showBotFallback&&pendingScore);
 }
 async function submitScore(){
   if(!pendingScore||scoreSubmitting)return;
   const run=pendingScore;
-  const tg=(window.Telegram&&window.Telegram.WebApp)||null;
-  const initData=tg&&tg.initData?tg.initData:"";
+  const initData=getInitData();
   if(!initData){
-    setScoreStatus("warn","⚠️ رکوردت ثبت نشد: بازی از داخل بات تلگرام باز نشده، پس اطلاعات ورود تلگرام نداریم. از بات وارد شو و دوباره بازی کن تا خودکار ثبت شود.",true);
+    setScoreStatus("warn","⚠️ ثبت خودکار انجام نشد: این مسیر ورود اطلاعات تلگرام را به بازی نداده است. رکوردت گم نشده؛ با دکمهٔ «ثبت رکورد در بات» با یک ضربه همان‌جا ثبتش کن.",true,true);
+    refreshLiveBoard();
     return;
   }
   scoreSubmitting=true;
-  setScoreStatus("","⏳ در حال ثبت خودکار رکوردت…",false);
+  setScoreStatus("","⏳ در حال ثبت خودکار رکوردت…",false,false);
   try{
-    const r=await fetch("https://hasanabad-scores.x-oirrzsuixvmntmidwtfps9yg.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:initData,score:run.score,floors:run.floors})});
+    const r=await fetch(SCORE_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:initData,score:run.score,floors:run.floors})});
     if(!r.ok)throw new Error("http "+r.status);
-    const board=await r.json();
-    if(!Array.isArray(board))throw new Error("bad board");
-    if(typeof renderLiveBoard==="function")renderLiveBoard(board);
-    const myId=tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.id:null;
-    const idx=myId==null?-1:board.findIndex(x=>x&&x.id===myId);
-    if(idx>=0&&Number(board[idx].score)>run.score){
-      setScoreStatus("ok","✅ رکورد قبلی‌ت بالاتر بود ("+fa(board[idx].score)+" امتیاز، "+fa(board[idx].floors)+" طبقه)؛ همان در جدول ماند. رتبه‌ات: "+fa(idx+1),false);
+    const live=await r.json();
+    if(!Array.isArray(live))throw new Error("bad board");
+    renderLiveBoard(live);
+    const myId=getInitUserId(initData);
+    const idx=myId==null?-1:live.findIndex(x=>x&&x.id===myId);
+    if(idx>=0&&Number(live[idx].score)>run.score){
+      setScoreStatus("ok","✅ رکورد قبلی‌ت بالاتر بود ("+fa(live[idx].score)+" امتیاز، "+fa(live[idx].floors)+" طبقه)؛ همان در جدول ماند. رتبه‌ات: "+fa(idx+1),false,false);
     }else if(idx>=0){
-      setScoreStatus("ok","✅ رکوردت خودکار ثبت شد! رتبه‌ات در جدول: "+fa(idx+1)+" — "+fa(board[idx].score)+" امتیاز ("+fa(board[idx].floors)+" طبقه)",false);
+      setScoreStatus("ok","✅ رکوردت خودکار ثبت شد! رتبه‌ات در جدول: "+fa(idx+1)+" — "+fa(live[idx].score)+" امتیاز ("+fa(live[idx].floors)+" طبقه)",false,false);
     }else{
-      setScoreStatus("ok","✅ امتیازت به سرور رسید، ولی هنوز در ۵۰ رکورد اول جدول نیستی.",false);
+      setScoreStatus("ok","✅ امتیازت به سرور رسید، ولی هنوز در ۵۰ رکورد اول جدول نیستی.",false,false);
     }
   }catch(e){
-    setScoreStatus("err","❌ ثبت رکورد انجام نشد (قطع شبکه یا خطای سرور). امتیازت همین‌جا هست؛ اینترنت را چک کن و دوباره تلاش کن.",true);
+    setScoreStatus("err","❌ ثبت رکورد انجام نشد (قطع شبکه یا خطای سرور). امتیازت همین‌جا هست؛ دوباره تلاش کن یا با دکمهٔ آبی در بات ثبتش کن.",true,true);
   }finally{scoreSubmitting=false;}
 }
 function gameOver(){
@@ -2758,9 +2802,5 @@ renderBoard();hud();
 say("bagheri","سلام مهندس! برج رو بساز، من حواسم هست 👀","speak",4200);
 requestAnimationFrame(loop);
 </script>
-<script>
-function escHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
-function renderLiveBoard(b){try{if(!Array.isArray(b)||!b.length)return;var medals=["🥇","🥈","🥉"];var html=b.slice(0,10).map(function(r,i){return "<div>"+(medals[i]||(i+1)+".")+" "+escHtml(r.name)+" — "+Number(r.score).toLocaleString("fa-IR")+" امتیاز ("+Number(r.floors).toLocaleString("fa-IR")+" طبقه)</div>"}).join("");document.querySelectorAll("[data-leaderboard]").forEach(function(el){el.innerHTML=html});}catch(e){}}
-fetch("https://hasanabad-scores.x-oirrzsuixvmntmidwtfps9yg.workers.dev").then(function(r){return r.json()}).then(renderLiveBoard).catch(function(){});
-</script></body>
+<script>if(typeof refreshLiveBoard==="function")refreshLiveBoard();</script></body>
 </html>
