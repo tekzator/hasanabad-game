@@ -227,7 +227,8 @@
     <div class="panel" id="menuPanel">
       <div class="card">
         <h2>حسن‌آباد مستوفی 👋</h2>
-        <p class="version">نسخهٔ بازی: 2026.12.24-2</p>
+        <p class="version">نسخهٔ بازی: 2026.12.24-3</p>
+        <p class="version" id="identityStatus"></p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
           <div data-leaderboard><p class="live-note">در حال بارگذاری جدول زندهٔ رکوردها…</p></div>
@@ -2036,6 +2037,29 @@ function getInitData(){
   }catch(e){}
   return "";
 }
+/* Privacy-safe entry diagnostic under the version marker: tells the
+   player (and one screenshot) whether this entry route gave the game
+   Telegram login data, so automatic registration will work, without
+   exposing any account detail. */
+function identitySource(){
+  try{
+    const tg=(window.Telegram&&window.Telegram.WebApp)||null;
+    if(tg&&tg.initData)return "app";
+  }catch(e){}
+  try{
+    for(const part of [location.hash.replace(/^#/,""),location.search.replace(/^\?/,"")]){
+      if(part&&new URLSearchParams(part).get("tgWebAppData"))return "link";
+    }
+  }catch(e){}
+  return "";
+}
+function showIdentityStatus(){
+  const el=$("identityStatus");if(!el)return;
+  const src=identitySource();
+  el.textContent=src
+    ?"✅ ورود تلگرام وصل است ("+(src==="app"?"از برنامه":"از لینک")+ ")؛ رکوردت خودکار ثبت می‌شود."
+    :"⚠️ ورود تلگرام وصل نیست؛ پایان بازی رکوردت را با دکمهٔ «ثبت رکورد در بات» ثبت کن.";
+}
 function getInitUserId(initData){
   try{
     const tg=(window.Telegram&&window.Telegram.WebApp)||null;
@@ -2805,7 +2829,7 @@ document.addEventListener("fullscreenchange",scheduleStageResize);
 queue=shuffledQueue();
 applyQuality();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{objectSprites.clear();foundationSprite=null;});
-renderBoard();hud();
+renderBoard();hud();showIdentityStatus();
 say("bagheri","سلام مهندس! برج رو بساز، من حواسم هست 👀","speak",4200);
 requestAnimationFrame(loop);
 </script>
