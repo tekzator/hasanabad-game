@@ -227,7 +227,7 @@
     <div class="panel" id="menuPanel">
       <div class="card">
         <h2>حسن‌آباد مستوفی 👋</h2>
-        <p class="version">نسخهٔ بازی: 2026.12.24-3</p>
+        <p class="version">نسخهٔ بازی: 2026.12.25-1</p>
         <p class="version" id="identityStatus"></p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
@@ -1635,13 +1635,29 @@ function renderLiveBoard(b){
   liveBoard=b;liveBoardFailed=false;renderBoard();return true;
 }
 window.renderLiveBoard=renderLiveBoard;
+let boardRefreshing=false,lastBoardRefresh=0;
 async function refreshLiveBoard(){
+  if(boardRefreshing)return;
+  boardRefreshing=true;
   try{
     const r=await fetch(SCORE_API);
     if(!r.ok)throw new Error("http "+r.status);
     if(!renderLiveBoard(await r.json()))throw new Error("empty board");
+    lastBoardRefresh=Date.now();
   }catch(e){liveBoardFailed=true;renderBoard();}
+  finally{boardRefreshing=false;}
 }
+/* When the player comes back to the game (from the bot, another app or
+   the bfcache), pull the live board again so it never sits stale;
+   throttled so quick app switches do not spam the score server. A
+   failed refresh keeps the last live board on screen (renderBoard). */
+function maybeRefreshBoard(){
+  if(document.hidden)return;
+  if(Date.now()-lastBoardRefresh<30000)return;
+  refreshLiveBoard();
+}
+document.addEventListener("visibilitychange",maybeRefreshBoard);
+window.addEventListener("pageshow",maybeRefreshBoard);
 function renderBoard(){
   const medals=["🥇","🥈","🥉"];
   let html;
