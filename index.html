@@ -227,7 +227,7 @@
     <div class="panel" id="menuPanel">
       <div class="card">
         <h2>حسن‌آباد مستوفی 👋</h2>
-        <p class="version">نسخهٔ بازی: 2026.12.25-1</p>
+        <p class="version">نسخهٔ بازی: 2026.12.26-1</p>
         <p class="version" id="identityStatus"></p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
@@ -1662,9 +1662,16 @@ function renderBoard(){
   const medals=["🥇","🥈","🥉"];
   let html;
   if(liveBoard&&liveBoard.length){
-    html="<table><tbody>"+liveBoard.slice(0,10).map((r,i)=>
-      '<tr><td class="rank">'+(medals[i]||fa(i+1))+'</td><td><b>'+escHtmlMain(r.name)+'</b> — '+fa(r.score)+' امتیاز — '+fa(r.floors)+' طبقه</td></tr>'
-    ).join("")+"</tbody></table>";
+    /* Mark the player's own row (matched locally by Telegram id, never
+       shown) so they can find themselves at a glance; if they rank
+       below the top 10 shown, append their row with the real rank. */
+    let myId=null;
+    try{myId=getInitUserId(getInitData());}catch(e){}
+    const row=(r,i)=>'<tr'+(myId!=null&&r.id===myId?' class="me"':'')+'><td class="rank">'+(medals[i]||fa(i+1))+'</td><td><b>'+escHtmlMain(r.name)+'</b>'+(myId!=null&&r.id===myId?' 👈 تو':'')+' — '+fa(r.score)+' امتیاز — '+fa(r.floors)+' طبقه</td></tr>';
+    html="<table><tbody>"+liveBoard.slice(0,10).map(row).join("");
+    const myIdx=myId==null?-1:liveBoard.findIndex(r=>r&&r.id===myId);
+    if(myIdx>=10)html+='<tr><td class="rank">…</td><td></td></tr>'+row(liveBoard[myIdx],myIdx);
+    html+="</tbody></table>";
   }else{
     const session=board.filter(r=>r.score>0).slice().sort((a,b)=>b.score-a.score).slice(0,10);
     html='<p class="live-note">'+(liveBoardFailed
