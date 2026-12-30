@@ -68,6 +68,12 @@
   .bubble.angry{border-color:var(--red)} .bubble.angry .who{color:var(--red)}
   .bubble.pop{animation:pop .35s ease-out}
   @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+  /* quake-warning countdown: how much of the brace window is left */
+  .quakeWarnBar{position:absolute;top:54px;right:10px;left:10px;z-index:6;height:9px;border-radius:99px;background:rgba(10,17,34,.85);border:1.5px solid var(--accent);overflow:hidden;pointer-events:none}
+  .quakeWarnBar[hidden]{display:none}
+  .quakeWarnBar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ffb703,#ff8c00);transform-origin:right center}
+  .quakeWarnBar.low{border-color:var(--red)}
+  .quakeWarnBar.low i{background:linear-gradient(90deg,#ff5a5a,#e63950)}
 
   .panel{
     position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;
@@ -223,11 +229,12 @@
     <div class="chip"><span class="k">بعدی</span><span class="v" id="hudNext" style="font-size:14px;padding-top:4px">—</span></div>
   </div>
     <div class="bubble" id="bubble" hidden><span class="who" id="bubbleWho"></span> <span id="bubbleText"></span></div>
+    <div class="quakeWarnBar" id="quakeWarnBar" hidden role="progressbar" aria-label="زمان باقی‌مانده تا زلزله" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="quakeWarnFill"></i></div>
 
     <div class="panel" id="menuPanel">
       <div class="card">
         <h2>حسن‌آباد مستوفی 👋</h2>
-        <p class="version">نسخهٔ بازی: 2026.12.29-1</p>
+        <p class="version">نسخهٔ بازی: 2026.12.30-1</p>
         <p class="version" id="identityStatus"></p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
@@ -1623,6 +1630,23 @@ function hud(){
   $("dropBtn").disabled=phase!=="playing";
   document.querySelectorAll(".tipCount").forEach(e=>e.textContent=fa(unlocked.size)+" از "+fa(TIP_BOOK.length));
 }
+/* quake-warning countdown bar: drains over the 2.9s brace window so the
+   player sees exactly how long is left to hit the brace button. It reads
+   the same deadline/remaining pair the pause logic maintains, so when
+   the warning is frozen (info sheet open, game in background) the bar
+   freezes too instead of draining unseen. scaleX keeps it layout-free. */
+const QUAKE_WARN_MS=2900;
+function quakeWarnFraction(remainingMs){return clamp(remainingMs/QUAKE_WARN_MS,0,1);}
+function updateQuakeWarnBar(now){
+  const bar=$("quakeWarnBar");if(!bar)return;
+  if(phase!=="quakeWarn"){if(!bar.hidden)bar.hidden=true;return;}
+  const remaining=quakeTimer?quakeWarnDeadline-(now||performance.now()):quakeWarnRemaining;
+  const frac=quakeWarnFraction(remaining);
+  bar.hidden=false;
+  $("quakeWarnFill").style.transform="scaleX("+frac+")";
+  bar.classList.toggle("low",frac<.35);
+  bar.setAttribute("aria-valuenow",String(Math.round(frac*100)));
+}
 function unlock(id){
   if(unlocked.has(id))return;unlocked.add(id);
   const t=TIP_BOOK.find(x=>x[0]===id);
@@ -1915,12 +1939,13 @@ function quakeWarn(){
   /* warning triggered while the game is in the background (e.g. the
      landing timer fired after switching away): hold the full window
      until the player is back, the visibility handler starts it then */
-  if(document.hidden){quakeWarnRemaining=2900;quakeTimer=null;}
-  else{quakeWarnDeadline=performance.now()+2900;quakeTimer=setTimeout(runQuake,2900);}
+  if(document.hidden){quakeWarnRemaining=QUAKE_WARN_MS;quakeTimer=null;}
+  else{quakeWarnDeadline=performance.now()+QUAKE_WARN_MS;quakeTimer=setTimeout(runQuake,QUAKE_WARN_MS);}
+  updateQuakeWarnBar();
 }
 function runQuake(){
   $("braceBtn").classList.remove("urgent");
-  phase="quake";quakeCount++;
+  phase="quake";quakeCount++;updateQuakeWarnBar();
   quakeT0=performance.now();shakeUntil=quakeT0+QUAKE_MS;
   sfx.quake();haptic("error");
   ["quake1","quake2","quake3","quake4"].forEach((id,i)=>{if(floors>=5*(i+1))unlock(id);});
@@ -2033,7 +2058,7 @@ $("quizNext").onclick=()=>{
 };
 function collapse(reason,opts){
   opts=opts||{};
-  phase="collapsing";clearTimeout(quakeTimer);$("braceBtn").classList.remove("urgent");
+  phase="collapsing";clearTimeout(quakeTimer);$("braceBtn").classList.remove("urgent");updateQuakeWarnBar();
   const inst=towerInstability();
   const dir=opts.dir||(Math.abs(inst.comOffset)>6?Math.sign(inst.comOffset):lean>0?1:-1);
   startChase("collapse"); /* Bagheri runs after you shouting «جیکت در نیاد!» */
@@ -2669,6 +2694,7 @@ function loop(now){
 }
 function loopFrame(now){
   const dt=Math.min(.04,(now-lastT)/1000);lastT=now;
+  updateQuakeWarnBar(now);
   /* info sheet open: the scene behind it is frozen, so draw it once and
      keep that frame instead of redrawing the whole scene every rAF tick
      (battery/lag on weak phones). Redraw only if the canvas was resized
