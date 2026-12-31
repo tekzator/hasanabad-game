@@ -234,7 +234,7 @@
     <div class="panel" id="menuPanel">
       <div class="card">
         <h2>حسن‌آباد مستوفی 👋</h2>
-        <p class="version">نسخهٔ بازی: 2026.12.30-1</p>
+        <p class="version">نسخهٔ بازی: 2026.12.31-1</p>
         <p class="version" id="identityStatus"></p>
         <div class="leaderboard" aria-label="جدول رکوردها">
           <h3>🏆 جدول رکوردها</h3>
@@ -2144,6 +2144,53 @@ function getInitUserId(initData){
     return u?u.id:null;
   }catch(e){return null;}
 }
+/* A finished run whose registration never reached the server (network
+   cut, or the app closed mid-submit) is kept on the phone and
+   resubmitted on the next open, so the record is not lost. Only the
+   best pending run is kept, tagged with the player's Telegram id when
+   known; it auto-resubmits only for that same player, and the server
+   keeps best-only, so a resubmit can never lower or duplicate it. */
+const PENDING_SCORE_KEY="hasanabadPendingScore";
+function loadPendingScore(){
+  try{
+    const p=JSON.parse(localStorage.getItem(PENDING_SCORE_KEY)||"null");
+    if(!p)return null;
+    const score=Math.floor(Number(p.score)),floors=Math.floor(Number(p.floors));
+    if(!(score>0&&score<=100000&&floors>=0&&floors<=500))return null;
+    return {score:score,floors:floors,userId:(p.userId==null?null:Number(p.userId))};
+  }catch(e){return null;}
+}
+function savePendingScore(run){
+  try{
+    const userId=getInitUserId(getInitData());
+    const prev=loadPendingScore();
+    if(prev&&prev.userId===userId&&prev.score>=run.score)return;
+    localStorage.setItem(PENDING_SCORE_KEY,JSON.stringify({score:run.score,floors:run.floors,userId:userId}));
+  }catch(e){}
+}
+function clearPendingScore(run,userId){
+  try{
+    const prev=loadPendingScore();
+    if(prev&&prev.score<=run.score&&(prev.userId==null||userId==null||prev.userId===userId))
+      localStorage.removeItem(PENDING_SCORE_KEY);
+  }catch(e){}
+}
+async function resubmitPendingScore(){
+  const saved=loadPendingScore();
+  if(!saved||saved.userId==null)return;
+  const initData=getInitData();
+  if(!initData||getInitUserId(initData)!==saved.userId)return;
+  try{
+    const r=await fetchWithTimeout(SCORE_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:initData,score:saved.score,floors:saved.floors})},10000);
+    if(!r.ok)return;
+    const live=await r.json();
+    if(!Array.isArray(live))return;
+    clearPendingScore(saved,saved.userId);
+    renderLiveBoard(live);
+    const el=$("identityStatus");
+    if(el)el.textContent="✅ رکورد قبلی‌ت که ثبت نشده بود ("+fa(saved.score)+" امتیاز) خودکار ثبت شد.";
+  }catch(e){/* stays saved; retried on the next open */}
+}
 function setScoreStatus(kind,text,canRetry,showBotFallback){
   const el=$("scoreStatus");if(!el)return;
   el.className="score-status"+(kind?" "+kind:"");
@@ -2176,6 +2223,7 @@ async function submitScore(){
     if(!Array.isArray(live))throw new Error("bad board");
     renderLiveBoard(live);
     const myId=getInitUserId(initData);
+    clearPendingScore(run,myId);
     const idx=myId==null?-1:live.findIndex(x=>x&&x.id===myId);
     if(idx>=0&&Number(live[idx].score)>run.score){
       setScoreStatus("ok","✅ رکورد قبلی‌ت بالاتر بود ("+fa(live[idx].score)+" امتیاز، "+fa(live[idx].floors)+" طبقه)؛ همان در جدول ماند. رتبه‌ات: "+fa(idx+1),false,false);
@@ -2203,6 +2251,7 @@ function gameOver(){
   $("overProf").textContent=collapse._prof||bakhshiVerdict(score);
   $("copyNote").textContent="";
   pendingScore={score:score,floors:floors};
+  savePendingScore(pendingScore);
   submitScore();
   $("copyScoreBtn").disabled=false;
   $("copyScoreBtn").textContent="کپی متن امتیاز برای اشتراک 📋";
@@ -2919,7 +2968,7 @@ document.addEventListener("fullscreenchange",scheduleStageResize);
 queue=shuffledQueue();
 applyQuality();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{objectSprites.clear();foundationSprite=null;});
-renderBoard();hud();showIdentityStatus();
+renderBoard();hud();showIdentityStatus();resubmitPendingScore();
 say("bagheri","سلام مهندس! برج رو بساز، من حواسم هست 👀","speak",4200);
 requestAnimationFrame(loop);
 </script>
